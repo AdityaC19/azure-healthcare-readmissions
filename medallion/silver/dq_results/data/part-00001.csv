@@ -1,0 +1,7 @@
+"ingest_date","entity","bronze_rows","silver_rows","rejected_rows","duplicate_copies"
+"2026-12-18","patients","1125","1125","0","0"
+"2026-12-18","organizations","815","815","0","0"
+"2026-12-18","payers","10","10","0","0"
+"2026-12-18","encounters","65946","65946","0","0"
+"2026-12-18","conditions","39585","39585","0","0"
+"2026-12-18","claims","117775","117775","0","0"

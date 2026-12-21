@@ -1,0 +1,7 @@
+"table_name","source_folder","source_format","primary_key","load_type","is_active"
+"patients","ehr_csv","parquet","patient_id","MERGE","true"
+"organizations","reference","parquet","organization_id","MERGE","true"
+"payers","reference","parquet","payer_id","MERGE","true"
+"encounters","ehr_csv","parquet","encounter_id","MERGE","true"
+"conditions","ehr_csv","parquet","condition_key","MERGE","true"
+"claims","claims","parquet","claim_id","MERGE","true"

@@ -1,0 +1,17 @@
+{
+  "type": "struct",
+  "fields": [
+    {
+      "name": "payer_id",
+      "type": "string",
+      "nullable": true,
+      "metadata": {}
+    },
+    {
+      "name": "payer_name",
+      "type": "string",
+      "nullable": true,
+      "metadata": {}
+    }
+  ]
+}

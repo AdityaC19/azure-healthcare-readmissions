@@ -1,0 +1,697 @@
+{
+  "started_utc": "2026-12-21T21:54:12.489122+00:00",
+  "csv": {
+    "encoding": "UTF-8",
+    "header_per_part": true,
+    "null": "\\N",
+    "escape": "A non-null value beginning with a backslash has one extra leading backslash.",
+    "complex": "JSON",
+    "binary": "base64"
+  },
+  "tables": [
+    {
+      "name": "`databricks_ac`.`bronze`.`claims`",
+      "type": "EXTERNAL",
+      "folder": "bronze/claims",
+      "source_rows": 117775,
+      "exported_rows": 117775,
+      "parts": [
+        {
+          "path": "bronze/claims/data/part-00001.csv",
+          "rows": 53769
+        },
+        {
+          "path": "bronze/claims/data/part-00002.csv",
+          "rows": 53934
+        },
+        {
+          "path": "bronze/claims/data/part-00003.csv",
+          "rows": 10072
+        }
+      ]
+    },
+    {
+      "name": "`databricks_ac`.`bronze`.`conditions`",
+      "type": "EXTERNAL",
+      "folder": "bronze/conditions",
+      "source_rows": 39585,
+      "exported_rows": 39585,
+      "parts": [
+        {
+          "path": "bronze/conditions/data/part-00001.csv",
+          "rows": 39585
+        }
+      ]
+    },
+    {
+      "name": "`databricks_ac`.`bronze`.`encounters`",
+      "type": "EXTERNAL",
+      "folder": "bronze/encounters",
+      "source_rows": 65946,
+      "exported_rows": 65946,
+      "parts": [
+        {
+          "path": "bronze/encounters/data/part-00001.csv",
+          "rows": 62455
+        },
+        {
+          "path": "bronze/encounters/data/part-00002.csv",
+          "rows": 3491
+        }
+      ]
+    },
+    {
+      "name": "`databricks_ac`.`bronze`.`organizations`",
+      "type": "EXTERNAL",
+      "folder": "bronze/organizations",
+      "source_rows": 815,
+      "exported_rows": 815,
+      "parts": [
+        {
+          "path": "bronze/organizations/data/part-00001.csv",
+          "rows": 815
+        }
+      ]
+    },
+    {
+      "name": "`databricks_ac`.`bronze`.`patients`",
+      "type": "EXTERNAL",
+      "folder": "bronze/patients",
+      "source_rows": 1125,
+      "exported_rows": 1125,
+      "parts": [
+        {
+          "path": "bronze/patients/data/part-00001.csv",
+          "rows": 1125
+        }
+      ]
+    },
+    {
+      "name": "`databricks_ac`.`bronze`.`payers`",
+      "type": "EXTERNAL",
+      "folder": "bronze/payers",
+      "source_rows": 10,
+      "exported_rows": 10,
+      "parts": [
+        {
+          "path": "bronze/payers/data/part-00001.csv",
+          "rows": 10
+        }
+      ]
+    },
+    {
+      "name": "`databricks_ac`.`silver`.`claims`",
+      "type": "EXTERNAL",
+      "folder": "silver/claims",
+      "source_rows": 117775,
+      "exported_rows": 117775,
+      "parts": [
+        {
+          "path": "silver/claims/data/part-00001.csv",
+          "rows": 56563
+        },
+        {
+          "path": "silver/claims/data/part-00002.csv",
+          "rows": 56584
+        },
+        {
+          "path": "silver/claims/data/part-00003.csv",
+          "rows": 4628
+        }
+      ]
+    },
+    {
+      "name": "`databricks_ac`.`silver`.`conditions`",
+      "type": "EXTERNAL",
+      "folder": "silver/conditions",
+      "source_rows": 39585,
+      "exported_rows": 39585,
+      "parts": [
+        {
+          "path": "silver/conditions/data/part-00001.csv",
+          "rows": 39585
+        }
+      ]
+    },
+    {
+      "name": "`databricks_ac`.`silver`.`dq_results`",
+      "type": "EXTERNAL",
+      "folder": "silver/dq_results",
+      "source_rows": 6,
+      "exported_rows": 6,
+      "parts": [
+        {
+          "path": "silver/dq_results/data/part-00001.csv",
+          "rows": 6
+        }
+      ]
+    },
+    {
+      "name": "`databricks_ac`.`silver`.`encounters`",
+      "type": "EXTERNAL",
+      "folder": "silver/encounters",
+      "source_rows": 65946,
+      "exported_rows": 65946,
+      "parts": [
+        {
+          "path": "silver/encounters/data/part-00001.csv",
+          "rows": 65946
+        }
+      ]
+    },
+    {
+      "name": "`databricks_ac`.`silver`.`organizations`",
+      "type": "EXTERNAL",
+      "folder": "silver/organizations",
+      "source_rows": 815,
+      "exported_rows": 815,
+      "parts": [
+        {
+          "path": "silver/organizations/data/part-00001.csv",
+          "rows": 815
+        }
+      ]
+    },
+    {
+      "name": "`databricks_ac`.`silver`.`patients`",
+      "type": "EXTERNAL",
+      "folder": "silver/patients",
+      "source_rows": 1125,
+      "exported_rows": 1125,
+      "parts": [
+        {
+          "path": "silver/patients/data/part-00001.csv",
+          "rows": 1125
+        }
+      ]
+    },
+    {
+      "name": "`databricks_ac`.`silver`.`payers`",
+      "type": "EXTERNAL",
+      "folder": "silver/payers",
+      "source_rows": 10,
+      "exported_rows": 10,
+      "parts": [
+        {
+          "path": "silver/payers/data/part-00001.csv",
+          "rows": 10
+        }
+      ]
+    },
+    {
+      "name": "`databricks_ac`.`silver`.`quarantine`",
+      "type": "EXTERNAL",
+      "folder": "silver/quarantine",
+      "source_rows": 0,
+      "exported_rows": 0,
+      "parts": [
+        {
+          "path": "silver/quarantine/data/part-00001.csv",
+          "rows": 0
+        }
+      ]
+    },
+    {
+      "name": "`databricks_ac`.`gold`.`agg_claims_monthly`",
+      "type": "EXTERNAL",
+      "folder": "gold/agg_claims_monthly",
+      "source_rows": 994,
+      "exported_rows": 994,
+      "parts": [
+        {
+          "path": "gold/agg_claims_monthly/data/part-00001.csv",
+          "rows": 994
+        }
+      ]
+    },
+    {
+      "name": "`databricks_ac`.`gold`.`agg_readmission_monthly`",
+      "type": "EXTERNAL",
+      "folder": "gold/agg_readmission_monthly",
+      "source_rows": 769,
+      "exported_rows": 769,
+      "parts": [
+        {
+          "path": "gold/agg_readmission_monthly/data/part-00001.csv",
+          "rows": 769
+        }
+      ]
+    },
+    {
+      "name": "`databricks_ac`.`gold`.`dim_hospital`",
+      "type": "EXTERNAL",
+      "folder": "gold/dim_hospital",
+      "source_rows": 815,
+      "exported_rows": 815,
+      "parts": [
+        {
+          "path": "gold/dim_hospital/data/part-00001.csv",
+          "rows": 815
+        }
+      ]
+    },
+    {
+      "name": "`databricks_ac`.`gold`.`dim_patient`",
+      "type": "EXTERNAL",
+      "folder": "gold/dim_patient",
+      "source_rows": 1125,
+      "exported_rows": 1125,
+      "parts": [
+        {
+          "path": "gold/dim_patient/data/part-00001.csv",
+          "rows": 1125
+        }
+      ]
+    },
+    {
+      "name": "`databricks_ac`.`gold`.`dim_payer`",
+      "type": "EXTERNAL",
+      "folder": "gold/dim_payer",
+      "source_rows": 10,
+      "exported_rows": 10,
+      "parts": [
+        {
+          "path": "gold/dim_payer/data/part-00001.csv",
+          "rows": 10
+        }
+      ]
+    },
+    {
+      "name": "`databricks_ac`.`gold`.`fact_claims`",
+      "type": "EXTERNAL",
+      "folder": "gold/fact_claims",
+      "source_rows": 117775,
+      "exported_rows": 117775,
+      "parts": [
+        {
+          "path": "gold/fact_claims/data/part-00001.csv",
+          "rows": 117775
+        }
+      ]
+    },
+    {
+      "name": "`databricks_ac`.`gold`.`fact_inpatient_stay`",
+      "type": "EXTERNAL",
+      "folder": "gold/fact_inpatient_stay",
+      "source_rows": 866,
+      "exported_rows": 866,
+      "parts": [
+        {
+          "path": "gold/fact_inpatient_stay/data/part-00001.csv",
+          "rows": 866
+        }
+      ]
+    },
+    {
+      "name": "`databricks_ac`.`config`.`column_config`",
+      "type": "MANAGED",
+      "folder": "config/column_config",
+      "source_rows": 71,
+      "exported_rows": 71,
+      "parts": [
+        {
+          "path": "config/column_config/data/part-00001.csv",
+          "rows": 71
+        }
+      ]
+    },
+    {
+      "name": "`databricks_ac`.`config`.`dq_config`",
+      "type": "MANAGED",
+      "folder": "config/dq_config",
+      "source_rows": 14,
+      "exported_rows": 14,
+      "parts": [
+        {
+          "path": "config/dq_config/data/part-00001.csv",
+          "rows": 14
+        }
+      ]
+    },
+    {
+      "name": "`databricks_ac`.`config`.`table_config`",
+      "type": "MANAGED",
+      "folder": "config/table_config",
+      "source_rows": 6,
+      "exported_rows": 6,
+      "parts": [
+        {
+          "path": "config/table_config/data/part-00001.csv",
+          "rows": 6
+        }
+      ]
+    }
+  ],
+  "code_files": [
+    "notebooks/00_setup_unity_catalog.py",
+    "notebooks/01_read_metadata.py",
+    "notebooks/02_bronze_to_silver.py",
+    "notebooks/03_silver_reconciliation.py",
+    "notebooks/04_silver_to_gold.py",
+    "notebooks/05_gold_reconciliation.py",
+    "notebooks/EDA.ipynb",
+    "notebooks/setup_metadata.sql"
+  ],
+  "files": {
+    "notebooks/00_setup_unity_catalog.py": {
+      "bytes": 439,
+      "sha256": "c19054a7f18e5a19b47576ad8ff23b491885e858eb884b1c99be5f797b99d6cb"
+    },
+    "notebooks/01_read_metadata.py": {
+      "bytes": 544,
+      "sha256": "5c02e6b3c580405e12028bae2e41973dea0b9240232ac6b0024a9013dfa45dfa"
+    },
+    "notebooks/02_bronze_to_silver.py": {
+      "bytes": 6724,
+      "sha256": "ce9ca1f376acfb61372c9e7cc7afddd79d59f5cd66c40cf644b6d5a6bbb8d1e6"
+    },
+    "notebooks/03_silver_reconciliation.py": {
+      "bytes": 2534,
+      "sha256": "7481984c192864aed74555bf7a4722da5878077cecacdcdf6bcc36a690d99bb3"
+    },
+    "notebooks/04_silver_to_gold.py": {
+      "bytes": 6534,
+      "sha256": "21cbb5252ed403b7256d7627effd1793d7ea0d8f442d3a39ab76f692457319e3"
+    },
+    "notebooks/05_gold_reconciliation.py": {
+      "bytes": 1927,
+      "sha256": "cc2899a5e2663e0841112d9837a8f20d8d7b9d7434c2473fc7e4afbada1d138e"
+    },
+    "notebooks/EDA.ipynb": {
+      "bytes": 4439,
+      "sha256": "2cf301d55e8a956389a902ebba0af09f2bb8797ea1219244f8ef0ba9880a8c0a"
+    },
+    "notebooks/setup_metadata.sql": {
+      "bytes": 9073,
+      "sha256": "67edf94e41acc7ab99be68d173eef8ba6e18e32ba6e32ef975b4a6dca82f35ae"
+    },
+    "bronze/claims/create.sql": {
+      "bytes": 1778,
+      "sha256": "340b13f1279faf48f44193f7d818402c6b9b9f0e8562b05d076c0d534cb435a5"
+    },
+    "bronze/claims/schema.json": {
+      "bytes": 3887,
+      "sha256": "64b6c0f290922c9e56cab7c25157c40acd8a50e81c7351346fb44d915eeb5552"
+    },
+    "bronze/claims/data/part-00001.csv": {
+      "bytes": 33554083,
+      "sha256": "2f820f1bd4722f6c3127e1577ab980802cc7815d4e09bdb4cc201897a06b33d5"
+    },
+    "bronze/claims/data/part-00002.csv": {
+      "bytes": 33554230,
+      "sha256": "7c868356e249086983a23444cbe30f0419ca4bb7e3b1de520933899029aa09d5"
+    },
+    "bronze/claims/data/part-00003.csv": {
+      "bytes": 6306742,
+      "sha256": "26c447aa766fd8f1aefc5b91709f73189147949c14d024469a62ebe480cf7285"
+    },
+    "bronze/conditions/create.sql": {
+      "bytes": 676,
+      "sha256": "ae60ca42588c023451611eb2af91ac3c2aa19936327533a4e384be0baf2e6c8f"
+    },
+    "bronze/conditions/schema.json": {
+      "bytes": 1121,
+      "sha256": "910d23180fcc5442f3a4e806c3010cf70b585210678057572ae813f30880a523"
+    },
+    "bronze/conditions/data/part-00001.csv": {
+      "bytes": 13093012,
+      "sha256": "7a9cafb87a10e30a1811f3f138c485893709adf53b9764016835b3e00ef8230a"
+    },
+    "bronze/encounters/create.sql": {
+      "bytes": 1026,
+      "sha256": "e5fa4f0b941d7a405e4af63fe566e7c9f4f04e31a86c0603b7c03b5ee0b72707"
+    },
+    "bronze/encounters/schema.json": {
+      "bytes": 2023,
+      "sha256": "c402048d37dbe6e3d16feb98adea3c93d215f7f7ff85974c32c0f46b6be45faa"
+    },
+    "bronze/encounters/data/part-00001.csv": {
+      "bytes": 33554361,
+      "sha256": "be500ecaaa9e8c9f229796e29b89ff372f8015ef894705ff2ccac5d244ac24dc"
+    },
+    "bronze/encounters/data/part-00002.csv": {
+      "bytes": 1861807,
+      "sha256": "479448e96608c4e428bec08698cb5b11bef791f0393deff7398a491230f2a023"
+    },
+    "bronze/organizations/create.sql": {
+      "bytes": 848,
+      "sha256": "ab42c299d26f7dc89f4b7576a36eabed21326e229295686a3b97ef9a46af0f64"
+    },
+    "bronze/organizations/schema.json": {
+      "bytes": 1632,
+      "sha256": "410014f2cc377bcc210a30b7952e4bdda84604d3a2f0d46db84920eacc816a1d"
+    },
+    "bronze/organizations/data/part-00001.csv": {
+      "bytes": 301187,
+      "sha256": "a5f7ab93962bb09116d6fb9d59f26f5c9e348499ac1c6bf8f6be22e8a182bad5"
+    },
+    "bronze/patients/create.sql": {
+      "bytes": 1463,
+      "sha256": "4120d25a7822f60d8c36275b830daf7bd78e7650365a124aba1a0087d763f409"
+    },
+    "bronze/patients/schema.json": {
+      "bytes": 3361,
+      "sha256": "d8bdaf250c0f72f9903ca1ef0631e9097fff1bcd653b7239d989793e64c93f2e"
+    },
+    "bronze/patients/data/part-00001.csv": {
+      "bytes": 599878,
+      "sha256": "863246ee0688f17fa4c0ad16bcfb8e1641f7be47e352486af6a954d0280f92da"
+    },
+    "bronze/payers/create.sql": {
+      "bytes": 1374,
+      "sha256": "1893cab2c0305f49b7daad51712b7fe2f3ec87017b80136d133b88dd8429543b"
+    },
+    "bronze/payers/schema.json": {
+      "bytes": 2862,
+      "sha256": "4b186ae376b42dc0016c5a332eb254c9d13368c2deeb29fa4bab7cd89459253d"
+    },
+    "bronze/payers/data/part-00001.csv": {
+      "bytes": 4193,
+      "sha256": "c9e339a25c7db750190d9d8e09f2d6c63d4edb97040d9adad2ce9f7fc18e20bc"
+    },
+    "silver/claims/create.sql": {
+      "bytes": 1624,
+      "sha256": "e22269410bcd3928a0daeec8541c63758075c10278edbef30a80b3a0a1e97b25"
+    },
+    "silver/claims/schema.json": {
+      "bytes": 3831,
+      "sha256": "c393411d76f5b0506a80f0aaa3fda3850f18ba896d9e267f73b604b22a08ab99"
+    },
+    "silver/claims/data/part-00001.csv": {
+      "bytes": 33554251,
+      "sha256": "3358975b8632a742ee98509db25bfb2e56ca9a3ba45e8ffea3bada9b4c427c46"
+    },
+    "silver/claims/data/part-00002.csv": {
+      "bytes": 33554093,
+      "sha256": "92bbc5b8907f791cced948b58f52722c8b2151cdb3ae8af4943c847f28e29b65"
+    },
+    "silver/claims/data/part-00003.csv": {
+      "bytes": 2750301,
+      "sha256": "5017eb5ae1d7d42a735a4e7519536fb9a02e2864e6c6979e610634bf4398e90b"
+    },
+    "silver/conditions/create.sql": {
+      "bytes": 659,
+      "sha256": "3c609b331675e2ff68df1fbac24c2fefa9766dac6fd5001295f7bc0c8a19951c"
+    },
+    "silver/conditions/schema.json": {
+      "bytes": 1151,
+      "sha256": "fa6b1be3747112ad766ff20b22d551689df6a5fbf2d02a0f1f957cc551a5f95b"
+    },
+    "silver/conditions/data/part-00001.csv": {
+      "bytes": 13093046,
+      "sha256": "5c2205b03eeb73c6037ee68d70fdba910452a51aeee43797a3933fe9a39e31f4"
+    },
+    "silver/dq_results/create.sql": {
+      "bytes": 451,
+      "sha256": "4133d09fea62dc8156ae7753985c8e4199933b2a748849a55aa7b65eafe34fa8"
+    },
+    "silver/dq_results/schema.json": {
+      "bytes": 699,
+      "sha256": "51c50b1d1a13b0b13bc6d612561969bf3041558f67651f9a273f7042c2944374"
+    },
+    "silver/dq_results/data/part-00001.csv": {
+      "bytes": 369,
+      "sha256": "b9d1a8c13a0b6d85ec51dc143ac590205e0c63d5c5724b0e5229c0d8ecca9556"
+    },
+    "silver/encounters/create.sql": {
+      "bytes": 941,
+      "sha256": "66091ef48be698fbc1dbb0ec2a55bcaafce4991c0efa961ebd3ea7d2d9910ee7"
+    },
+    "silver/encounters/schema.json": {
+      "bytes": 1976,
+      "sha256": "3b94d5c7f857d7f4856d4493fd13ffd48ac16a8e3a1f2b8660ee85694fd33e12"
+    },
+    "silver/encounters/data/part-00001.csv": {
+      "bytes": 31920815,
+      "sha256": "9d21342cd0ba5d9da5194dbca10a341ec55d5de642e57e5b57d4dc1532cddb6a"
+    },
+    "silver/organizations/create.sql": {
+      "bytes": 521,
+      "sha256": "aa32357efbafe19420d5ad40814123e72ccbd8d53b0f8637f5c10583c0a815c3"
+    },
+    "silver/organizations/schema.json": {
+      "bytes": 691,
+      "sha256": "7240120c02e34bde96bc20914806e08f0741668afdf674f97811b7b267343054"
+    },
+    "silver/organizations/data/part-00001.csv": {
+      "bytes": 163306,
+      "sha256": "7374d35512b79372179c42768dda47db2d5338fe678a89b7976abc2e7cb382e3"
+    },
+    "silver/patients/create.sql": {
+      "bytes": 658,
+      "sha256": "f45006765db6cc849c39546614bd0725a26fcb7c6aa3da43020e62b72cf4cd07"
+    },
+    "silver/patients/schema.json": {
+      "bytes": 1223,
+      "sha256": "869362453a150ec021806bff36866a663cda8b776475584962cf4da51beb1fe2"
+    },
+    "silver/patients/data/part-00001.csv": {
+      "bytes": 254989,
+      "sha256": "dd8038a6a8326e99fd0083eca50c84c470e307ebe41cadad1ce7af4635c4552e"
+    },
+    "silver/payers/create.sql": {
+      "bytes": 519,
+      "sha256": "05cc94c0ffa5bcafebe2571a6e6d197c6c6d7554ea46eb9276fb9ebe81ad8fe8"
+    },
+    "silver/payers/schema.json": {
+      "bytes": 703,
+      "sha256": "dbd3d25b02f52946b430de308837fa6e5ba6cb4d6b7b0657eb0ab0cc14f2a077"
+    },
+    "silver/payers/data/part-00001.csv": {
+      "bytes": 1804,
+      "sha256": "d14db926dd1d7409ba9d8e619a7897dba18c083a8af54bbf56326581b54902f2"
+    },
+    "silver/quarantine/create.sql": {
+      "bytes": 481,
+      "sha256": "76e0be3028b65b1edeb4a60ee9c4362060ad8e7e117d25eccc462866521c7c64"
+    },
+    "silver/quarantine/schema.json": {
+      "bytes": 588,
+      "sha256": "c9add81a9b6cf4309471bcf09f503ab17152861535dbfb43711585847705dcd9"
+    },
+    "silver/quarantine/data/part-00001.csv": {
+      "bytes": 64,
+      "sha256": "43ea4c33a032baa122fc463886e1f8451bc0ff39dda8eaca5b0d403843a2a146"
+    },
+    "gold/agg_claims_monthly/create.sql": {
+      "bytes": 478,
+      "sha256": "4e75b3616d9cad581f0a5f8038fb1f9bca0db1c2e86df04d0ab7d19ddc26f79f"
+    },
+    "gold/agg_claims_monthly/schema.json": {
+      "bytes": 738,
+      "sha256": "ead576cb0ddc51e0689fda9b34875d5a2e0919f9301d150d9c84235867d46c3e"
+    },
+    "gold/agg_claims_monthly/data/part-00001.csv": {
+      "bytes": 42679,
+      "sha256": "b21c50b952f092f5f62ae3f6130cdc7b98a2534bff271d6d8c705b21521e30ca"
+    },
+    "gold/agg_readmission_monthly/create.sql": {
+      "bytes": 615,
+      "sha256": "44202a81281ce55832ad8a94e3b288fc33de1a52530ae42659ee88a5a3fbdd84"
+    },
+    "gold/agg_readmission_monthly/schema.json": {
+      "bytes": 1072,
+      "sha256": "36e3f304ce221f0de20bc1defb9d668711b7242cab25291d46058c754d3658a2"
+    },
+    "gold/agg_readmission_monthly/data/part-00001.csv": {
+      "bytes": 77436,
+      "sha256": "af5e74ee47ae3e883ffed7fd042d8a2eadaa2f5b019f0cd158385f11c6892829"
+    },
+    "gold/dim_hospital/create.sql": {
+      "bytes": 456,
+      "sha256": "7922dd0129f7e7bbcf9b22e1e17bf0f9702b2de63b237c11a9a15ee51ce2982a"
+    },
+    "gold/dim_hospital/schema.json": {
+      "bytes": 474,
+      "sha256": "8cb7cfa97dae93f6d8af107e019cd6ad6792b56b965d0eb396f14d23fe353634"
+    },
+    "gold/dim_hospital/data/part-00001.csv": {
+      "bytes": 73631,
+      "sha256": "03e86960e32a6a77880d57fa69fc936e99935a15e5fba981c2bd179143269c70"
+    },
+    "gold/dim_patient/create.sql": {
+      "bytes": 560,
+      "sha256": "d3ec7ae1038eaa9be27d1f900b5a37ba8e9eb84f3926a017fb005f4c7459576e"
+    },
+    "gold/dim_patient/schema.json": {
+      "bytes": 805,
+      "sha256": "3ec44eb3e7ed1fd9ea93c789c1d60308dc9a4c042c690f43791a7070d9bd3fe6"
+    },
+    "gold/dim_patient/data/part-00001.csv": {
+      "bytes": 135540,
+      "sha256": "59ebef7c09097c56c17663330edd88ec171c226196e9302a9be87b0007e60ef2"
+    },
+    "gold/dim_payer/create.sql": {
+      "bytes": 373,
+      "sha256": "f69921fc0791e90d27ea33876716001972f293257fabd5ef9ce9ecc2c5a1d8a4"
+    },
+    "gold/dim_payer/schema.json": {
+      "bytes": 259,
+      "sha256": "9f973bf7bff8bdf6cbac1a70b2276ddd694183f8a131bb727fe914b1eef0df94"
+    },
+    "gold/dim_payer/data/part-00001.csv": {
+      "bytes": 552,
+      "sha256": "dfe86fa28dd6cc2221b6a9014f7578d700fd9cb3e92f9d86237aacf0bc9185cc"
+    },
+    "gold/fact_claims/create.sql": {
+      "bytes": 644,
+      "sha256": "9ae5d27907a9e7b64420d65c6f8c28773fc7d25fe5216d383716fc0a7210ce48"
+    },
+    "gold/fact_claims/schema.json": {
+      "bytes": 1178,
+      "sha256": "ee2bf8116a1793eb8ad143c90e0260d06389b0eb5ca7359d232bda89e9711884"
+    },
+    "gold/fact_claims/data/part-00001.csv": {
+      "bytes": 23989700,
+      "sha256": "a9a91707f57987e1c80920b58c6808f1646eff1c5f8f8c49c9a29dfc6bd0ae41"
+    },
+    "gold/fact_inpatient_stay/create.sql": {
+      "bytes": 756,
+      "sha256": "06d2a9537b2eb4446178c6b2ea6f3c709f9cb43c2acdc4338d6980a3fa454548"
+    },
+    "gold/fact_inpatient_stay/schema.json": {
+      "bytes": 1638,
+      "sha256": "0f83cb8dbf6bbd78b3513d199163f777fec40cd0882a607681b9a0881ba56e1c"
+    },
+    "gold/fact_inpatient_stay/data/part-00001.csv": {
+      "bytes": 239742,
+      "sha256": "2c53aa0a5c222f3d0646f3e107a979b2ca474ead77322e9537bb0a3e778f42b4"
+    },
+    "config/column_config/create.sql": {
+      "bytes": 982,
+      "sha256": "0a045260c27b32601eba1c39de6481ecf78ee9063e2bedf840afe2e363d3f8f1"
+    },
+    "config/column_config/schema.json": {
+      "bytes": 824,
+      "sha256": "91fcbfd5cafc155cd2243a13c17024e146e73889e5d1d144d5805a3c22ff40b5"
+    },
+    "config/column_config/data/part-00001.csv": {
+      "bytes": 4900,
+      "sha256": "d63c6a7a418b3e653cb7004b02c876c08ee0a6977f9dc04433c158d49ed63754"
+    },
+    "config/dq_config/create.sql": {
+      "bytes": 909,
+      "sha256": "dfe31262bcee9df5d3ef4b395b1a9cb3f73ed79c01b879f10e203401d44435b4"
+    },
+    "config/dq_config/schema.json": {
+      "bytes": 593,
+      "sha256": "fb81dc0950d60ed2bb06fecc94c4a41e2084ff210b80ddbaaa9302772b005b6d"
+    },
+    "config/dq_config/data/part-00001.csv": {
+      "bytes": 1149,
+      "sha256": "788254ed7750653ff38c389397d7f06a9741f491fa918147c89b901e50255464"
+    },
+    "config/table_config/create.sql": {
+      "bytes": 957,
+      "sha256": "00473ff8c2913bb6b816287e481087d885f35d4930a0663df29b72c3c23569f9"
+    },
+    "config/table_config/schema.json": {
+      "bytes": 707,
+      "sha256": "b481009f1e7dd27dc55cfb8f23db833cfdde32565dcf78fbbff74bbbf729b834"
+    },
+    "config/table_config/data/part-00001.csv": {
+      "bytes": 451,
+      "sha256": "6432332a81cff7d4344e6f553394d83ee9a51364cb659f55de2c963e2c6d1b6b"
+    }
+  }
+}

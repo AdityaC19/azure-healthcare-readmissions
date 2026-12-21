@@ -1,0 +1,23 @@
+CREATE TABLE databricks_ac.bronze.organizations (
+  Id STRING COLLATE UTF8_BINARY,
+  NAME STRING COLLATE UTF8_BINARY,
+  ADDRESS STRING COLLATE UTF8_BINARY,
+  CITY STRING COLLATE UTF8_BINARY,
+  STATE STRING COLLATE UTF8_BINARY,
+  ZIP STRING COLLATE UTF8_BINARY,
+  LAT STRING COLLATE UTF8_BINARY,
+  LON STRING COLLATE UTF8_BINARY,
+  PHONE STRING COLLATE UTF8_BINARY,
+  REVENUE STRING COLLATE UTF8_BINARY,
+  UTILIZATION STRING COLLATE UTF8_BINARY,
+  NPI STRING COLLATE UTF8_BINARY,
+  _ingest_date DATE,
+  _source_file STRING COLLATE UTF8_BINARY,
+  _record_hash STRING COLLATE UTF8_BINARY)
+USING delta
+LOCATION 'abfss://bronze@adiadlsstorage1.dfs.core.windows.net/_delta/organizations'
+TBLPROPERTIES (
+  'delta.enableDeletionVectors' = 'false',
+  'delta.minReaderVersion' = '1',
+  'delta.minWriterVersion' = '2',
+  'hdp.snapshot' = 'readmissions_v1');

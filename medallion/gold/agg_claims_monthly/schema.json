@@ -1,0 +1,41 @@
+{
+  "type": "struct",
+  "fields": [
+    {
+      "name": "service_month",
+      "type": "date",
+      "nullable": true,
+      "metadata": {}
+    },
+    {
+      "name": "claim_count",
+      "type": "long",
+      "nullable": true,
+      "metadata": {}
+    },
+    {
+      "name": "patient_count",
+      "type": "long",
+      "nullable": true,
+      "metadata": {}
+    },
+    {
+      "name": "outstanding_1",
+      "type": "decimal(28,2)",
+      "nullable": true,
+      "metadata": {}
+    },
+    {
+      "name": "outstanding_2",
+      "type": "decimal(28,2)",
+      "nullable": true,
+      "metadata": {}
+    },
+    {
+      "name": "outstanding_patient",
+      "type": "decimal(28,2)",
+      "nullable": true,
+      "metadata": {}
+    }
+  ]
+}
