@@ -1,10 +1,56 @@
 # 30-day hospital readmissions on Azure
 
-**Azure Data Factory · ADLS Gen2 · Azure Databricks · PySpark · Delta Lake · Unity Catalog**
+**Azure Data Factory · ADLS Gen2 · Azure Databricks · PySpark · Delta Lake · Unity Catalog · Power BI**
 
 How often does a patient return for inpatient care within 30 days of discharge? This project uses synthetic Synthea records to measure readmissions by hospital, payer, condition family and discharge month.
 
 The unit of analysis is **one completed inpatient stay**. A single stay can have several claims, so the pipeline keeps claims separate and takes costs directly from encounters. This prevents duplicate stays and inflated cost totals.
+
+## Power BI dashboard
+
+[**Download the Power BI report (.pbix)**](https://github.com/AdityaC19/azure-healthcare-readmissions/raw/main/powerbi/HDP-Readmissions.pbix) · [Refresh instructions](#refresh-the-report) · [Data pipeline](#architecture) · [Rate definition](#how-the-30-day-rate-works)
+
+Open the file in Power BI Desktop to explore the included [Gold snapshot](medallion/gold/). Use the page tabs or Ctrl+click the navigation buttons. Filter by discharge year, hospital, payer or condition family.
+
+### Key insights
+
+**108 of 853 eligible stays (12.7%)** were followed by another inpatient admission within 30 days. The dashboard excludes 13 of the 866 completed stays because the patient had a recorded death on or before discharge.
+
+These results describe synthetic records from January 1944 through November 2026. Rates are unadjusted for patient risk. Small groups can produce large swings in rates, so these comparisons cannot establish differences in quality of care.
+
+### 1. Executive Overview
+
+October had the highest readmission rate at **20.0%** (14 of 70 stays), while May had the most returns (17 of 92). The chart groups discharges by calendar month across all selected years. A return counts toward the month of the original discharge.
+
+![Executive Overview with a 12.7% readmission rate, monthly trend, condition breakdown, hospital rankings and payer counts](powerbi/screenshots/01-executive-overview.png)
+
+### 2. Hospital Performance
+
+Among the 21 hospital names with at least 10 eligible stays, **Spaulding Hospital, Cambridge** had the highest rate (14 of 34, **41.2%**). **Fitchburg Outpatient Clinic** had the most readmissions (46 of 184, **25.0%**). Select a hospital to compare its monthly rate with the rate across all hospitals.
+
+![Hospital Performance showing monthly benchmarks, readmission rates against stay volume and a hospital comparison table](powerbi/screenshots/02-hospital-performance.png)
+
+### 3. Payer & Cost Analysis
+
+Medicare accounted for **62 of 108 readmissions (57.4%)**. Within Medicare, 62 of 357 eligible stays led to a return (**17.4%**).
+
+Across all payers, coverage totaled **$13.80 million** of **$15.97 million** in eligible stay costs (86.4%). The **$4.68 million** labeled *Cost before return* measures the cost of original stays followed by readmission.
+
+![Payer and cost analysis comparing monthly costs, readmission rates, coverage and cost per stay across payers](powerbi/screenshots/03-payer-and-cost-analysis.png)
+
+### 4. Clinical Conditions & Patient Risk
+
+Coronary disease had the highest observed rate at **27.7%** (33 of 119 stays), more than twice the overall rate. The broad *Other* category accounted for the most returns (73 of 702 stays, 10.4%). Across all conditions, **41 of 108** returns occurred on the discharge date.
+
+![Clinical Conditions and Patient Risk showing rates by condition, age, gender and chronic condition count, plus the timing of returns](powerbi/screenshots/04-clinical-conditions-and-patient-risk.png)
+
+### Refresh the report
+
+The PBIX includes data for all four pages. Refresh is optional.
+
+1. Clone or download this repository and keep the [seven Gold exports](medallion/gold/) in their existing folders.
+2. In Power BI Desktop, open **Home → Transform data → Edit parameters**. Set `GoldFolder` to the full path of your clone’s `medallion\gold` folder, without a trailing backslash. The default is `C:\Data\azure-healthcare-readmissions\medallion\gold`.
+3. Apply the change and select **Refresh**. Each query reads `<GoldFolder>\<table>\data\part-00001.csv`. With the included snapshot and filters cleared, the overview should show **853 eligible stays** and **108 readmissions**.
 
 ## Architecture
 
@@ -18,6 +64,9 @@ flowchart TD
     D --> F["Gold · Inpatient stays"]
     E -->|Hospital and payer| G["Gold · Monthly readmissions"]
     F -->|Eligible stays| G
+    E --> H["Power BI · Readmissions dashboard"]
+    F --> H
+    G --> H
 ```
 
 ## From landing to Silver
@@ -81,4 +130,4 @@ ORDER BY discharge_month;
 
 The optional claims model keeps outstanding balances in `gold.fact_claims` and `gold.agg_claims_monthly`. It runs independently of the readmission calculation.
 
-> **Scope** — This repository documents the pipeline through the Databricks Gold layer. It uses synthetic data and a simplified readmission definition. The calculation does not require a full 30-day follow-up period, so stays near the end of the snapshot may have incomplete follow-up.
+> **Scope** — The pipeline and report use synthetic data and a simplified readmission definition. The calculation does not require a full 30-day follow-up period, so stays near the end of the snapshot may have incomplete follow-up.
