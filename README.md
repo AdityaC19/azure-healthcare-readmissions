@@ -6,6 +6,8 @@ How often does a patient return for inpatient care within 30 days of discharge? 
 
 The unit of analysis is **one completed inpatient stay**. A single stay can have several claims, so the pipeline keeps claims separate and takes costs directly from encounters. This prevents duplicate stays and inflated cost totals.
 
+[**Read the technical guide (PDF, 22 pages)**](docs/HDP-Azure-Readmissions.pdf) for the Azure architecture, Bicep deployment, Data Factory pipeline, Databricks jobs, Silver validation rules and Power BI measures.
+
 ## Power BI dashboard
 
 [**Download the Power BI report (.pbix)**](https://github.com/AdityaC19/azure-healthcare-readmissions/raw/main/powerbi/HDP-Readmissions.pbix) · [Refresh instructions](#refresh-the-report) · [Data pipeline](#architecture) · [Rate definition](#how-the-30-day-rate-works)
